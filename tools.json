@@ -1,0 +1,186 @@
+[
+ {
+  "name": "Total data to back up",
+  "unit": "GB",
+  "fields": [
+   {
+    "label": "Photos (GB)",
+    "default": 180.0
+   },
+   {
+    "label": "Videos (GB)",
+    "default": 420.0
+   },
+   {
+    "label": "Documents (GB)",
+    "default": 25.0
+   }
+  ],
+  "expr": "a+b+c"
+ },
+ {
+  "name": "Upload time",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Data (GB)",
+    "default": 650.0
+   },
+   {
+    "label": "Upload speed (Mbps)",
+    "default": 50.0
+   }
+  ],
+  "expr": "a*8000/b/3600"
+ },
+ {
+  "name": "Restore download time",
+  "unit": "hours",
+  "fields": [
+   {
+    "label": "Data (GB)",
+    "default": 650.0
+   },
+   {
+    "label": "Download speed (Mbps)",
+    "default": 200.0
+   }
+  ],
+  "expr": "a*8000/b/3600"
+ },
+ {
+  "name": "Storage for all copies",
+  "unit": "TB",
+  "fields": [
+   {
+    "label": "Data (TB)",
+    "default": 2.4
+   },
+   {
+    "label": "Copies kept",
+    "default": 3.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Cloud storage cost",
+  "unit": "\u20ac/year",
+  "fields": [
+   {
+    "label": "Stored (GB)",
+    "default": 650.0
+   },
+   {
+    "label": "Price (\u20ac/GB/month)",
+    "default": 0.02
+   }
+  ],
+  "expr": "a*b*12"
+ },
+ {
+  "name": "Incremental backup window",
+  "unit": "minutes",
+  "fields": [
+   {
+    "label": "Changed data (GB)",
+    "default": 12.0
+   },
+   {
+    "label": "Speed (Mbps)",
+    "default": 100.0
+   }
+  ],
+  "expr": "a*8000/b/60"
+ },
+ {
+  "name": "Versioned storage estimate",
+  "unit": "GB",
+  "fields": [
+   {
+    "label": "Base data (GB)",
+    "default": 400.0
+   },
+   {
+    "label": "Daily change (%)",
+    "default": 1.5
+   },
+   {
+    "label": "Days kept",
+    "default": 30.0
+   }
+  ],
+  "expr": "a*(1+b/100*c)"
+ },
+ {
+  "name": "Photo library size",
+  "unit": "GB",
+  "fields": [
+   {
+    "label": "Photos",
+    "default": 24000.0
+   },
+   {
+    "label": "Average size (MB)",
+    "default": 4.0
+   }
+  ],
+  "expr": "a*b/1000"
+ },
+ {
+  "name": "Video archive size",
+  "unit": "GB",
+  "fields": [
+   {
+    "label": "Video hours",
+    "default": 36.0
+   },
+   {
+    "label": "GB per hour",
+    "default": 12.0
+   }
+  ],
+  "expr": "a*b"
+ },
+ {
+  "name": "Chance a drive fails this year",
+  "unit": "% at least one",
+  "fields": [
+   {
+    "label": "Drives",
+    "default": 3.0
+   },
+   {
+    "label": "Annual failure rate each (%)",
+    "default": 2.0
+   }
+  ],
+  "expr": "(1-(1-b/100)**a)*100"
+ },
+ {
+  "name": "Recovery point gap",
+  "unit": "hours max data loss",
+  "fields": [
+   {
+    "label": "Backups per day",
+    "default": 4.0
+   }
+  ],
+  "expr": "24/a"
+ },
+ {
+  "name": "Checksum verification time",
+  "unit": "minutes",
+  "fields": [
+   {
+    "label": "Data (GB)",
+    "default": 650.0
+   },
+   {
+    "label": "Read speed (MB/s)",
+    "default": 180.0
+   }
+  ],
+  "expr": "a*1000/b/60"
+ }
+]
